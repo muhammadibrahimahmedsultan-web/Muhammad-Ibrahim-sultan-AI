@@ -1,0 +1,101 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d1c">
+<title>Ibrahim AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d1c;color:#f5f7ff;font-family:Arial,sans-serif}
+header{padding:18px 20px;border-bottom:1px solid #202b45;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:bold;color:#55aaff}
+.logo span{color:white}
+button{background:#1677ed;color:white;border:0;border-radius:10px;padding:12px;cursor:pointer}
+.layout{display:flex;min-height:calc(100vh - 65px)}
+nav{width:220px;padding:20px;border-right:1px solid #202b45}
+nav button{width:100%;margin:6px 0;text-align:left;background:#111c33}
+main{flex:1;padding:25px;max-width:950px;margin:auto;width:100%}
+h1{font-size:30px}
+.subtitle{color:#9caecc}
+.panel{background:#101a30;border:1px solid #243653;border-radius:16px;padding:20px;margin:18px 0}
+.chat{height:45vh;min-height:250px;overflow-y:auto;padding:12px}
+.message{padding:13px;margin:10px 0;border-radius:12px;max-width:85%;line-height:1.5;white-space:pre-wrap}
+.user{background:#174d91;margin-left:auto}
+.bot{background:#1a2943}
+.controls{display:flex;gap:8px;margin-top:12px}
+input{flex:1;min-width:0;background:#080f20;color:white;border:1px solid #34496b;border-radius:10px;padding:14px}
+.feature{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.feature button{background:#172844;padding:18px;text-align:left;min-height:75px}
+footer{text-align:center;color:#7889a8;padding:25px}
+@media(max-width:650px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;gap:5px;border-right:0;border-bottom:1px solid #202b45;padding:10px}nav button{min-width:115px;text-align:center}main{padding:16px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">IBRAHIM <span>AI</span></div>
+<button onclick="showPage('home')">Home</button>
+</header>
+<div class="layout">
+<nav>
+<button onclick="showPage('home')">🏠 Home</button>
+<button onclick="showPage('chat')">💬 AI Chat</button>
+<button onclick="showPage('intelligence')">🧠 Intelligence Centre</button>
+<button onclick="showPage('studio')">🛠️ Studio</button>
+<button onclick="showPage('about')">ℹ️ About</button>
+</nav>
+<main id="content">
+<h1>Welcome to Ibrahim AI</h1>
+<p class="subtitle">Knowledge for Everyone. Possibilities Without Limits.</p>
+<div class="panel">
+<h2>Your intelligent workspace</h2>
+<p>Learn, create, explore and build new ideas.</p>
+<button onclick="showPage('chat')">Start chatting →</button>
+</div>
+<div class="feature">
+<button onclick="showPage('chat')">💬<br>AI Assistant</button>
+<button onclick="showPage('intelligence')">🧠<br>Learn & Research</button>
+<button onclick="showPage('studio')">💻<br>Project Studio</button>
+</div>
+</main>
+</div>
+<footer>IBRAHIM AI © 2026</footer>
+<script>
+const content=document.getElementById('content');
+function showPage(page){
+if(page==='home'){
+content.innerHTML=`<h1>Welcome to Ibrahim AI</h1><p class="subtitle">Knowledge for Everyone. Possibilities Without Limits.</p><div class="panel"><h2>Your intelligent workspace</h2><p>Learn, create, explore and build new ideas.</p><button onclick="showPage('chat')">Start chatting →</button></div><div class="feature"><button onclick="showPage('chat')">💬 AI Assistant</button><button onclick="showPage('intelligence')">🧠 Learn & Research</button><button onclick="showPage('studio')">💻 Project Studio</button></div>`;
+}
+if(page==='chat'){
+content.innerHTML=`<h1>AI Assistant</h1><p class="subtitle">Your ideas start here.</p><div class="panel"><div class="chat" id="chat"></div><div class="controls"><input id="question" placeholder="Ask Ibrahim AI something..." onkeydown="if(event.key==='Enter')sendMessage()"><button onclick="sendMessage()">Send</button></div><p class="subtitle" id="status">AI service not connected yet. Backend setup is the next step.</p></div>`;
+}
+if(page==='intelligence'){
+content.innerHTML=`<h1>Intelligence Centre</h1><p class="subtitle">Explore knowledge and develop your skills.</p><div class="feature"><button onclick="ask('Help me with my school assignment')">📚 Education</button><button onclick="ask('Teach me programming')">💻 Programming</button><button onclick="ask('Help me research a topic')">🔎 Research</button><button onclick="ask('Help me plan a project')">🚀 Project planning</button></div>`;
+}
+if(page==='studio'){
+content.innerHTML=`<h1>Project Studio</h1><p class="subtitle">Turn your ideas into projects.</p><div class="panel"><h3>What do you want to create?</h3><p>Plan an app, website, learning project or software idea.</p><textarea id="idea" placeholder="Describe your project..." style="width:100%;height:120px;background:#080f20;color:white;padding:12px;border-radius:10px"></textarea><br><br><button onclick="alert('Studio workspace ready. AI generation will be connected through our secure backend.')">Create project</button></div>`;
+}
+if(page==='about'){
+content.innerHTML=`<h1>About Ibrahim AI</h1><div class="panel"><p>Ibrahim AI is an intelligent assistant project designed to make learning, creativity and technology more accessible.</p><p>Created by Muhammad Ibrahim Ahmed.</p></div>`;
+}
+}
+function ask(text){showPage('chat');setTimeout(()=>{document.getElementById('question').value=text;},50);}
+function sendMessage(){
+const input=document.getElementById('question');
+if(!input||!input.value.trim())return;
+const box=document.getElementById('chat');
+const message=document.createElement('div');
+message.className='message user';
+message.textContent=input.value;
+box.appendChild(message);
+const reply=document.createElement('div');
+reply.className='message bot';
+reply.textContent='Ibrahim AI is ready for its AI connection. We are setting up the secure AI backend next.';
+box.appendChild(reply);
+input.value='';
+box.scrollTop=box.scrollHeight;
+}
+</script>
+</body>
+</html>
